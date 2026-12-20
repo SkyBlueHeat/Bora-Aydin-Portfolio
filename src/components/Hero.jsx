@@ -24,6 +24,7 @@ import translations from '../data/translations.json';
    Magnetic Button
 ---------------------------------------- */
 const MagneticLink = ({
+  as = 'a',
   children,
   className = '',
   reducedMotion = false,
@@ -66,8 +67,10 @@ const MagneticLink = ({
     y.set(0);
   };
 
+  const Element = as === 'button' ? motion.button : motion.a;
+
   return (
-    <motion.a
+    <Element
       ref={ref}
       style={{
         x: springX,
@@ -80,14 +83,14 @@ const MagneticLink = ({
       {...props}
     >
       {children}
-    </motion.a>
+    </Element>
   );
 };
 
 /* ---------------------------------------
    Hero
 ---------------------------------------- */
-const Hero = () => {
+const Hero = ({ openResumeDialog }) => {
   const { language } = useContext(LanguageContext);
   const t = translations[language];
 
@@ -101,6 +104,7 @@ const Hero = () => {
       linkedin: 'LinkedIn profile',
       scrollToProjects: 'Scroll to projects',
       portraitAlt: 'Bora Aydin',
+      contact: 'Contact me',
     },
 
     tr: {
@@ -108,6 +112,7 @@ const Hero = () => {
       linkedin: 'LinkedIn profili',
       scrollToProjects: 'Projelere git',
       portraitAlt: 'Bora Aydin',
+      contact: 'İletişim',
     },
 
     de: {
@@ -115,6 +120,7 @@ const Hero = () => {
       linkedin: 'LinkedIn-Profil',
       scrollToProjects: 'Zu den Projekten',
       portraitAlt: 'Bora Aydin',
+      contact: 'Kontakt',
     },
   };
 
@@ -877,8 +883,11 @@ const Hero = () => {
 
               {/* Resume */}
               <MagneticLink
-                href="/Bora_Aydin_J1_Resume.pdf"
-                download="Bora_Aydin_J1_Resume.pdf"
+                as="button"
+                type="button"
+                onClick={openResumeDialog}
+                aria-haspopup="dialog"
+                aria-controls="resume-dialog"
                 reducedMotion={prefersReducedMotion}
                 className="
                   group
@@ -925,6 +934,10 @@ const Hero = () => {
                   aria-hidden="true"
                 />
               </MagneticLink>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-blue-800 dark:text-blue-300">
+              <a href="#contact" className="underline-offset-4 hover:underline">{currentLabels.contact}</a>
             </motion.div>
 
             {/* Social links */}

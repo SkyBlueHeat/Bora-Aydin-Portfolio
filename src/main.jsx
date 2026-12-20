@@ -1,6 +1,6 @@
 // main.jsx
 import React from 'react';
-import { StrictMode } from 'react';
+import { StrictMode, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import { ThemeProvider } from './context/ThemeContext';
@@ -16,21 +16,28 @@ import EngineeringCaseStudies from './components/EngineeringCaseStudies';
 import ModernEngineering from './components/ModernEngineering';
 import J1Section from './components/J1Section';
 import Footer from './components/Footer';
+import ResumeDialog from './components/ResumeDialog';
 
 const App = () => {
+  const resumeDialog = useRef(null);
+  const openResumeDialog = () => resumeDialog.current?.showModal();
+
   return (
     <>
       <NavBar />
-      <Hero />
-      <FeaturedProjects />
-      <Experience />
-      <Skills />
-      <EngineeringCaseStudies />
-      <Education />
-      <EngineeringJourney />
-      <ModernEngineering />
-      <J1Section />
-      <Footer />
+      <main>
+        <Hero openResumeDialog={openResumeDialog} />
+        <FeaturedProjects />
+        <Experience />
+        <Skills />
+        <EngineeringCaseStudies />
+        <ModernEngineering />
+        <Education />
+        <EngineeringJourney />
+        <J1Section openResumeDialog={openResumeDialog} />
+      </main>
+      <Footer openResumeDialog={openResumeDialog} />
+      <ResumeDialog ref={resumeDialog} />
     </>
   );
 };

@@ -17,7 +17,7 @@ import {
 
 import { LanguageContext } from '../context/LanguageContext';
 
-const J1Section = () => {
+const J1Section = ({ openResumeDialog }) => {
   const { language } = useContext(LanguageContext);
   const [showContactOptions, setShowContactOptions] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
@@ -272,7 +272,7 @@ Mit freundlichen Grüßen,`,
               {current.contact}
             </motion.button>
 
-            <motion.a
+            <motion.button
               whileHover={
                 reducedMotion
                   ? undefined
@@ -283,8 +283,10 @@ Mit freundlichen Grüßen,`,
                   ? undefined
                   : { scale: 0.98 }
               }
-              href="/Bora_Aydin_J1_Resume.pdf"
-              download
+              type="button"
+              onClick={openResumeDialog}
+              aria-haspopup="dialog"
+              aria-controls="resume-dialog"
               className="
                 inline-flex
                 items-center
@@ -315,7 +317,7 @@ Mit freundlichen Grüßen,`,
             >
               <FaDownload size={16} />
               {current.downloadResume}
-            </motion.a>
+            </motion.button>
           </div>
         </motion.div>
       </div>

@@ -34,6 +34,8 @@ import {
 
 import { LanguageContext } from '../context/LanguageContext';
 import translations from '../data/translations.json';
+import RecentProjects from './RecentProjects';
+import { recentProjects } from '../data/recentProjects';
 
 /* =========================================================
    MAGNETIC ACTION
@@ -663,6 +665,7 @@ const ProjectCard = ({
   reducedMotion,
 }) => {
   const cardRef = useRef(null);
+  const { github } = project;
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
 
@@ -938,7 +941,7 @@ const ProjectCard = ({
 
                   <div className="px-2 py-3 text-center">
                     <div className={`text-lg font-black ${theme.text}`}>
-                      {project.live ? 'LIVE' : 'CODE'}
+                      {project.live ? 'LIVE' : github ? 'CODE' : 'LAB'}
                     </div>
                     <div className="mt-0.5 text-[8px] font-black uppercase tracking-[0.08em] text-gray-400">
                       {ui.status}
@@ -1197,17 +1200,19 @@ const ProjectCard = ({
 
               {/* Actions */}
               <div className="mt-9 flex flex-wrap gap-3">
-                <MagneticAction
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  reducedMotion={reducedMotion}
-                  className="group/action inline-flex items-center gap-2 rounded-xl bg-gray-950 px-5 py-3 font-bold text-white shadow-lg shadow-gray-950/10 outline-none transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-100 dark:focus-visible:ring-offset-gray-950"
-                >
-                  <FaGithub aria-hidden="true" />
-                  {labels.github}
-                  <FaArrowRight className="text-xs transition-transform duration-300 group-hover/action:translate-x-1" />
-                </MagneticAction>
+                {github && (
+                  <MagneticAction
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    reducedMotion={reducedMotion}
+                    className="group/action inline-flex items-center gap-2 rounded-xl bg-gray-950 px-5 py-3 font-bold text-white shadow-lg shadow-gray-950/10 outline-none transition-colors hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-100 dark:focus-visible:ring-offset-gray-950"
+                  >
+                    <FaGithub aria-hidden="true" />
+                    {labels.github}
+                    <FaArrowRight className="text-xs transition-transform duration-300 group-hover/action:translate-x-1" />
+                  </MagneticAction>
+                )}
 
                 {project.live && (
                   <MagneticAction
@@ -1285,7 +1290,7 @@ const FeaturedProjects = () => {
       contributions: 'Engineering Contributions',
       highlights: 'Product Highlights',
       ownership: 'Project Ownership',
-      metrics: 'Performance Metrics',
+      metrics: 'Historical performance measurements',
       techStack: 'Tech Stack',
       liveDemo: 'Live Demo',
       github: 'View GitHub',
@@ -1300,7 +1305,7 @@ const FeaturedProjects = () => {
       contributions: 'Mühendislik Katkıları',
       highlights: 'Ürün Özellikleri',
       ownership: 'Projedeki Sorumluluklarım',
-      metrics: 'Performans Metrikleri',
+      metrics: 'Geçmiş performans ölçümleri',
       techStack: 'Teknoloji Yığını',
       liveDemo: 'Canlı Demo',
       github: "GitHub'ı Gör",
@@ -1315,7 +1320,7 @@ const FeaturedProjects = () => {
       contributions: 'Technische Beiträge',
       highlights: 'Produkt-Highlights',
       ownership: 'Projektverantwortung',
-      metrics: 'Performance-Metriken',
+      metrics: 'Frühere Leistungsmessungen',
       techStack: 'Technologie-Stack',
       liveDemo: 'Live-Demo',
       github: 'GitHub ansehen',
@@ -1334,7 +1339,7 @@ const FeaturedProjects = () => {
         title: 'Agent Evidence — AI Agent Payment Security Lab',
 
         description:
-          'A security-focused engineering project for testing payment workflows involving AI agents, combining frontend/backend integration, API architecture, domain modeling, and deterministic risk evaluation.',
+          'A simulated payment security lab for testing AI agent workflows, deterministic risk rules and evidence-chain integrity. It does not process real funds.',
 
         problem:
           'AI agents capable of making or managing payments require deterministic and testable safeguards for known payment risks and attack scenarios.',
@@ -1368,6 +1373,7 @@ const FeaturedProjects = () => {
           'Implemented validation with Pydantic',
           'Added payload limits, redaction, and structured logging',
           'Set up Docker Compose quality gates',
+          'Implemented SHA-256 evidence-chain validation and PostgreSQL concurrency test scenarios',
         ],
 
         technologies: [
@@ -1376,6 +1382,7 @@ const FeaturedProjects = () => {
           'FastAPI',
           'REST APIs',
           'SQLAlchemy',
+          'PostgreSQL',
           'Pydantic',
           'Docker',
           'pytest',
@@ -1383,7 +1390,7 @@ const FeaturedProjects = () => {
 
         metrics: null,
 
-        github: 'https://github.com/SkyBlueHeat',
+        github: null,
         live: null,
       },
 
@@ -1417,6 +1424,7 @@ const FeaturedProjects = () => {
           'Added automated testing with Playwright and Vitest',
           'Implemented accessibility-conscious UI states',
           'Performed performance profiling and optimization',
+          'Shared desktop/web adapters and protected workbook saves with backups, atomic writes and rollback tests',
         ],
 
         technologies: [
@@ -1505,7 +1513,7 @@ const FeaturedProjects = () => {
         title: 'Agent Evidence — AI Agent Ödeme Güvenliği Laboratuvarı',
 
         description:
-          'AI agent ödeme süreçlerinin güvenliğini test etmeye odaklanan; frontend/backend entegrasyonu, API mimarisi, domain modelleme ve deterministik risk değerlendirmesini bir araya getiren güvenlik projesi.',
+          'AI ajanlarının ödeme akışlarını, deterministik risk kurallarını ve kanıt zinciri bütünlüğünü test eden simülasyon laboratuvarı. Gerçek para işlemez.',
 
         problem:
           'Ödeme yapabilen veya ödeme süreçlerini yönetebilen AI agent sistemlerinin, bilinen ödeme riskleri ve saldırı senaryoları için deterministik ve test edilebilir güvenlik kontrollerine ihtiyacı bulunuyor.',
@@ -1539,6 +1547,7 @@ const FeaturedProjects = () => {
           'Pydantic ile doğrulama yapıları uyguladım',
           'Payload limitleri, redaction ve structured logging ekledim',
           'Docker Compose quality gate yapısı kurdum',
+          'SHA-256 kanıt zinciri doğrulaması ve PostgreSQL eşzamanlılık test senaryoları ekledim',
         ],
 
         technologies: [
@@ -1547,6 +1556,7 @@ const FeaturedProjects = () => {
           'FastAPI',
           "REST API'ler",
           'SQLAlchemy',
+          'PostgreSQL',
           'Pydantic',
           'Docker',
           'pytest',
@@ -1554,7 +1564,7 @@ const FeaturedProjects = () => {
 
         metrics: null,
 
-        github: 'https://github.com/SkyBlueHeat',
+        github: null,
         live: null,
       },
 
@@ -1588,6 +1598,7 @@ const FeaturedProjects = () => {
           'Playwright ve Vitest ile otomatik testler ekledim',
           'Erişilebilirliği dikkate alan UI durumları geliştirdim',
           'Performans profilleme ve optimizasyon çalışmaları gerçekleştirdim',
+          'Masaüstü/web adaptörleri ve yedekleme, atomik kayıt, geri alma testleriyle çalışma kitabı bütünlüğünü korudum',
         ],
 
         technologies: [
@@ -1676,7 +1687,7 @@ const FeaturedProjects = () => {
         title: 'Agent Evidence — Labor für KI-Agenten-Zahlungssicherheit',
 
         description:
-          'Ein Security-Engineering-Projekt zur Prüfung von Zahlungsworkflows mit KI-Agenten, das Frontend-/Backend-Integration, API-Architektur, Domänenmodellierung und deterministische Risikobewertung kombiniert.',
+          'Eine simulierte Zahlungsumgebung für KI-Agenten, deterministische Risikoregeln und die Integrität der Beweiskette. Es werden keine echten Gelder verarbeitet.',
 
         problem:
           'KI-Agenten, die Zahlungen ausführen oder verwalten können, benötigen deterministische und testbare Sicherheitskontrollen für bekannte Zahlungsrisiken und Angriffsszenarien.',
@@ -1710,6 +1721,7 @@ const FeaturedProjects = () => {
           'Validierung mit Pydantic implementiert',
           'Payload-Limits, Redaction und strukturiertes Logging hinzugefügt',
           'Docker-Compose-Quality-Gates eingerichtet',
+          'SHA-256-Beweiskettenvalidierung und PostgreSQL-Parallelitätstests implementiert',
         ],
 
         technologies: [
@@ -1718,6 +1730,7 @@ const FeaturedProjects = () => {
           'FastAPI',
           'REST-APIs',
           'SQLAlchemy',
+          'PostgreSQL',
           'Pydantic',
           'Docker',
           'pytest',
@@ -1725,7 +1738,7 @@ const FeaturedProjects = () => {
 
         metrics: null,
 
-        github: 'https://github.com/SkyBlueHeat',
+        github: null,
         live: null,
       },
 
@@ -1759,6 +1772,7 @@ const FeaturedProjects = () => {
           'Automatisierte Tests mit Playwright und Vitest hinzugefügt',
           'Barrierebewusste UI-Zustände implementiert',
           'Performance-Profiling und Optimierungen durchgeführt',
+          'Gemeinsame Desktop-/Web-Adapter sowie geschützte Arbeitsmappen-Speicherung mit Backups, atomaren Schreibvorgängen und Rollback-Tests implementiert',
         ],
 
         technologies: [
@@ -2003,15 +2017,6 @@ const FeaturedProjects = () => {
     { text: '</>', position: 'left-[7%] top-[92%]', size: 'text-7xl', duration: 9 },
   ];
 
-  const uniqueTechnologyCount = new Set(
-    projects.flatMap((project) => project.technologies)
-  ).size;
-
-  const engineeringPointCount = projects.reduce(
-    (total, project) => total + project.contributions.length,
-    0
-  );
-
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start 85%', 'end 15%'],
@@ -2169,30 +2174,14 @@ const FeaturedProjects = () => {
             {t.projects.subtitle}
           </motion.p>
 
-          {/* Section stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.28 }}
-            className="mx-auto mt-8 grid max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border border-gray-200/70 bg-white/[0.65] shadow-sm backdrop-blur-xl dark:border-white/[0.06] dark:bg-white/[0.025]"
-          >
-            <div className="px-3 py-4 text-center">
-              <div className="text-2xl font-black text-gray-950 dark:text-white">{projects.length}</div>
-              <div className="mt-1 text-[9px] font-black uppercase tracking-[0.1em] text-gray-400">{ui.projects}</div>
-            </div>
-
-            <div className="border-x border-gray-200/70 px-3 py-4 text-center dark:border-white/[0.06]">
-              <div className="text-2xl font-black text-blue-700 dark:text-blue-400">{uniqueTechnologyCount}</div>
-              <div className="mt-1 text-[9px] font-black uppercase tracking-[0.1em] text-gray-400">{ui.technologies}</div>
-            </div>
-
-            <div className="px-3 py-4 text-center">
-              <div className="text-2xl font-black text-gray-950 dark:text-white">{engineeringPointCount}</div>
-              <div className="mt-1 text-[9px] font-black uppercase tracking-[0.1em] text-gray-400">{ui.engineeringPoints}</div>
-            </div>
-          </motion.div>
+          <nav aria-label={ui.navigation} className="mt-6 flex flex-wrap justify-center gap-2">
+            {[...recentProjects, ...projects].map((project) => (
+              <a key={project.id} href={`#${project.id}`} className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:text-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-white/10 dark:bg-gray-900 dark:text-gray-300 dark:hover:text-blue-300">{project.name}</a>
+            ))}
+          </nav>
         </motion.div>
+
+        <RecentProjects />
 
         {/* =================================================
             STICKY PROJECT NAVIGATION

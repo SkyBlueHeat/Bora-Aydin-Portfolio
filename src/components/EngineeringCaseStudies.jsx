@@ -2517,7 +2517,7 @@ const EngineeringCaseStudies = () => {
       {
         id: 'aviora-performance',
         title: 'Aviora Performance Optimization',
-        subtitle: 'Achieving 94–98 Lighthouse Performance Score',
+        subtitle: 'Historical Lighthouse measurements (94–98)',
         problem:
           'Initial performance measurements showed suboptimal Core Web Vitals, particularly on mobile devices where users needed fast access to their job application data.',
         approach: [
@@ -2604,7 +2604,7 @@ const EngineeringCaseStudies = () => {
       {
         id: 'aviora-performance',
         title: 'Aviora Performans Optimizasyonu',
-        subtitle: '94–98 Lighthouse Performans Skoruna Ulaşma',
+        subtitle: 'Geçmiş Lighthouse ölçümleri (94–98)',
         problem:
           'İlk performans ölçümleri, özellikle kullanıcıların iş başvurusu verilerine hızlı erişmesi gereken mobil cihazlarda Core Web Vitals değerlerinin iyileştirilebileceğini gösterdi.',
         approach: [
@@ -2692,7 +2692,7 @@ const EngineeringCaseStudies = () => {
       {
         id: 'aviora-performance',
         title: 'Aviora Performance-Optimierung',
-        subtitle: 'Lighthouse-Performance-Score von 94–98',
+        subtitle: 'Frühere Lighthouse-Messungen (94–98)',
         problem:
           'Die ersten Performance-Messungen zeigten Verbesserungspotenzial bei den Core Web Vitals, insbesondere auf mobilen Geräten, auf denen Nutzer schnell auf ihre Bewerbungsdaten zugreifen müssen.',
         approach: [

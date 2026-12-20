@@ -2,13 +2,13 @@
   "en": {
     "hero": {
       "name": "Bora Aydin",
-      "title": "Software Engineer — Full-Stack & Product Engineering",
-      "description": "Full-stack product development with Python, FastAPI, React, TypeScript, REST APIs, testing, Docker, and end-to-end ownership.",
-      "location": "Based in Ankara, Turkey · Open to U.S. relocation",
-      "opportunities": "Open to full-time software engineering roles and U.S. relocation",
-      "experience": "Professional software development experience + independent end-to-end product engineering",
-      "viewProjects": "View Projects",
-      "downloadResume": "Download Resume"
+      "title": "Software Engineer — AI & Software Quality",
+      "description": "I build full-stack products, AI-assisted automation and reliable software. My work spans backend APIs, automated testing and mobile prototypes.",
+      "location": "Based in Ankara, Türkiye",
+      "opportunities": "Open to software engineering, AI integration and quality engineering roles",
+      "experience": "Professional software development experience and independent product engineering",
+      "viewProjects": "View Featured Projects",
+      "downloadResume": "Download CV"
     },
     "nav": {
       "education": "Education",
@@ -65,7 +65,7 @@
     },
     "projects": {
       "title": "Featured Projects",
-      "subtitle": "Selected engineering projects demonstrating full-stack development, testing, and performance optimization.",
+      "subtitle": "Independent projects in software development, AI-assisted automation, mobile prototyping and quality engineering.",
       "problem": "Problem",
       "solution": "Solution",
       "contributions": "Engineering Contributions",
@@ -139,13 +139,13 @@
   "tr": {
     "hero": {
       "name": "Bora Aydin",
-      "title": "Yazılım Mühendisi — Full-Stack & Ürün Mühendisliği",
-      "description": "Python, FastAPI, React, TypeScript, REST API'ler, test, Docker ve uçtan uca sahiplik ile full-stack ürün geliştirme.",
-      "location": "Ankara, Türkiye'de yaşıyorum · ABD'ye taşınmaya açığım",
-      "opportunities": "Tam zamanlı yazılım mühendisliği rollerine ve ABD'ye taşınmaya açığım",
-      "experience": "Profesyonel yazılım geliştirme deneyimi + bağımsız uçtan uca ürün mühendisliği",
-      "viewProjects": "Projeleri Gör",
-      "downloadResume": "Özgeçmiş İndir"
+      "title": "Yazılım Mühendisi — AI ve Yazılım Kalitesi",
+      "description": "Full-stack ürünler, AI destekli otomasyon ve güvenilir yazılımlar geliştiriyorum. Çalışmalarım backend API, otomatik test ve mobil prototiplemeyi kapsıyor.",
+      "location": "Ankara, Türkiye",
+      "opportunities": "Yazılım mühendisliği, AI entegrasyonu ve kalite mühendisliği pozisyonlarına açığım",
+      "experience": "Profesyonel yazılım geliştirme deneyimi ve bağımsız ürün mühendisliği",
+      "viewProjects": "Öne Çıkan Projeler",
+      "downloadResume": "CV İndir"
     },
     "nav": {
       "education": "Eğitim",
@@ -199,7 +199,7 @@
     },
     "projects": {
       "title": "Öne Çıkan Projeler",
-      "subtitle": "Full-stack geliştirme, test ve performans optimizasyonunu gösteren seçilmiş mühendislik projeleri.",
+      "subtitle": "Yazılım geliştirme, AI destekli otomasyon, mobil prototipleme ve kalite mühendisliği alanlarındaki bağımsız projeler.",
       "problem": "Problem",
       "solution": "Çözüm",
       "contributions": "Mühendislik Katkıları",
@@ -273,13 +273,13 @@
   "de": {
     "hero": {
       "name": "Bora Aydin",
-      "title": "Software-Ingenieur — Full-Stack & Produkt-Ingenieurwesen",
-      "description": "Full-Stack-Produktentwicklung mit Python, FastAPI, React, TypeScript, REST-APIs, Tests, Docker und End-to-End-Verantwortung.",
-      "location": "Wohnhaft in Ankara, Türkei · Offen für einen Umzug in die USA",
-      "opportunities": "Offen für Vollzeitpositionen als Software-Ingenieur und Umzug in die USA",
-      "experience": "Berufserfahrung in der Softwareentwicklung + eigenständige End-to-End-Produktentwicklung",
-      "viewProjects": "Projekte Anzeigen",
-      "downloadResume": "Lebenslauf Herunterladen"
+      "title": "Software Engineer — KI & Softwarequalität",
+      "description": "Ich entwickle Full-Stack-Produkte, KI-gestützte Automatisierung und zuverlässige Software. Meine Arbeit umfasst Backend-APIs, automatisierte Tests und mobile Prototypen.",
+      "location": "Ankara, Türkiye",
+      "opportunities": "Offen für Softwareentwicklung, KI-Integration und Quality Engineering",
+      "experience": "Berufliche Softwareentwicklung und unabhängige Produktentwicklung",
+      "viewProjects": "Ausgewählte Projekte",
+      "downloadResume": "Lebenslauf herunterladen"
     },
     "nav": {
       "education": "Bildung",
@@ -329,7 +329,7 @@
     },
     "projects": {
       "title": "Ausgewählte Projekte",
-      "subtitle": "Ausgewählte Ingenieurprojekte, die Full-Stack-Entwicklung, Testing und Leistungsoptimierung demonstrieren.",
+      "subtitle": "Unabhängige Projekte in Softwareentwicklung, KI-gestützter Automatisierung, mobilen Prototypen und Qualitätssicherung.",
       "problem": "Problem",
       "solution": "Lösung",
       "contributions": "Ingenieurbeiträge",

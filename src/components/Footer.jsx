@@ -31,7 +31,7 @@ import translations from '../data/translations.json';
    FOOTER
 ========================================================= */
 
-const Footer = () => {
+const Footer = ({ openResumeDialog }) => {
   const {
     language,
   } = useContext(
@@ -1003,9 +1003,11 @@ const Footer = () => {
                     />
                   </motion.a>
 
-                  <motion.a
-                    href="/Bora_Aydin_J1_Resume.pdf"
-                    download="Bora_Aydin_J1_Resume.pdf"
+                  <motion.button
+                    type="button"
+                    onClick={openResumeDialog}
+                    aria-haspopup="dialog"
+                    aria-controls="resume-dialog"
                     whileHover={
                       prefersReducedMotion
                         ? undefined
@@ -1053,7 +1055,7 @@ const Footer = () => {
                     {
                       currentLabels.resumeLabel
                     }
-                  </motion.a>
+                  </motion.button>
                 </div>
 
                 {/* Email */}

@@ -30,7 +30,7 @@ const ModernEngineering = () => {
     en: {
       title: 'AI-Assisted Engineering',
       subtitle: 'I use AI as an engineering accelerator, not as a substitute for technical understanding.',
-      approach: 'AI helps me explore solutions, debug faster, refactor, prototype, and research technical concepts more efficiently. Architecture, implementation decisions, testing, validation, and final code quality remain my responsibility.',
+      approach: 'I give agents repository context, define requirements and review their changes against actual behavior. In OBSCURA Studio, structured handoffs and quality reports guide revisions. In RecallReach, mock providers and automated tests help validate service behavior. I investigate failures and retain responsibility for architecture, testing and the code I ship.',
       ownership: 'AI accelerates the workflow. Engineering ownership stays with me.',
       useCases: [
         { icon: FaLightbulb, label: 'Solution Exploration' },
@@ -47,14 +47,14 @@ const ModernEngineering = () => {
         'Code Review',
         'Final Code Quality',
       ],
-      tools: 'ChatGPT · Claude · Cursor · Windsurf',
+      tools: 'Codex · Claude Code · ChatGPT · Cursor · Windsurf',
       final: 'AI can suggest. I evaluate, implement, test, and own the result.',
     },
 
     tr: {
       title: 'AI Destekli Mühendislik',
       subtitle: 'AI araçlarını teknik anlayışın yerine değil, mühendislik sürecini hızlandıran araçlar olarak kullanıyorum.',
-      approach: 'AI; çözüm seçeneklerini araştırmamı, hata ayıklama sürecini hızlandırmamı, refactoring, hızlı prototipleme ve teknik araştırmayı daha verimli yürütmemi destekliyor. Mimari, implementasyon kararları, test, doğrulama ve final kod kalitesi benim sorumluluğumda kalıyor.',
+      approach: 'Ajanlara repo bağlamını ve gereksinimleri sağlıyor, değişiklikleri gerçek davranışla karşılaştırıyorum. OBSCURA Studio’da yapılandırılmış devir teslimler ve kalite raporları düzeltmelere yön veriyor. RecallReach’te mock sağlayıcılar ve otomatik testler servis davranışını doğrulamaya yardımcı oluyor. Hataları araştırıyor, mimari, test ve yayınladığım kodun sorumluluğunu üstleniyorum.',
       ownership: 'AI süreci hızlandırır. Mühendislik sorumluluğu bende kalır.',
       useCases: [
         { icon: FaLightbulb, label: 'Çözüm Araştırma' },
@@ -71,14 +71,14 @@ const ModernEngineering = () => {
         'Kod İncelemesi',
         'Final Kod Kalitesi',
       ],
-      tools: 'ChatGPT · Claude · Cursor · Windsurf',
+      tools: 'Codex · Claude Code · ChatGPT · Cursor · Windsurf',
       final: 'AI öneride bulunabilir. Sonucu değerlendirir, uygular, test eder, doğrular ve sorumluluğunu ben alırım.',
     },
 
     de: {
       title: 'KI-unterstützte Softwareentwicklung',
       subtitle: 'Ich nutze KI als Engineering-Beschleuniger, nicht als Ersatz für technisches Verständnis.',
-      approach: 'KI hilft mir, Lösungen zu erkunden, schneller zu debuggen, zu refaktorieren, zu prototypisieren und technische Konzepte effizienter zu erforschen. Architektur, Implementierungsentscheidungen, Tests, Validierung und finale Code-Qualität bleiben meine Verantwortung.',
+      approach: 'Ich gebe Agenten Repository-Kontext und Anforderungen und prüfe Änderungen am tatsächlichen Verhalten. In OBSCURA Studio steuern strukturierte Übergaben und Qualitätsberichte die Überarbeitung. Mock-Anbieter und automatisierte Tests helfen in RecallReach bei der Validierung. Architektur, Tests und ausgelieferter Code bleiben meine Verantwortung.',
       ownership: 'KI beschleunigt den Workflow. Engineering-Verantwortung bleibt bei mir.',
       useCases: [
         { icon: FaLightbulb, label: 'Lösungserkundung' },
@@ -95,7 +95,7 @@ const ModernEngineering = () => {
         'Code-Review',
         'Finale Code-Qualität',
       ],
-      tools: 'ChatGPT · Claude · Cursor · Windsurf',
+      tools: 'Codex · Claude Code · ChatGPT · Cursor · Windsurf',
       final: 'KI kann vorschlagen. Ich bewerte, implementiere, teste und übernehme das Ergebnis.',
     },
   };
@@ -105,6 +105,7 @@ const ModernEngineering = () => {
   return (
     <section
       ref={sectionRef}
+      id="modern"
       className="
         relative
         isolate
